@@ -1,0 +1,7 @@
+<header id="header">
+  <h1>
+    {{- if not .IsHome }}<a href="{{ site.Home.RelPermalink }}">{{ end -}}
+    {{ site.Title }} <span class="cn" lang="zh-CN">孙靖淞</span>
+    {{- if not .IsHome }}</a>{{ end -}}
+  </h1>
+</header>

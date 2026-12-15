@@ -1,0 +1,26 @@
+{{ define "main" }}
+  <article>
+    <h2>{{ .Title }}</h2>
+    <div class="entry">
+      <div class="post-date">
+        <a href="{{ .CurrentSection.RelPermalink }}">{{ .CurrentSection.Title }}</a> /
+        <time class="venue" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+      </div>
+      {{ partial "cover.html" (dict "cxt" . "IsSingle" true "isHidden" .Params.cover.hiddenInSingle) }}
+      <div class="post-content"{{ with .Params.locale }} lang="{{ . }}"{{ end }}>
+        {{ .Content }}
+      </div>
+    </div>
+  </article>
+  {{ if .HasShortcode "skydive-chart" }}
+    {{ partial "skydive/zoom.html" . }}
+  {{ end }}
+  {{ if .HasShortcode "x-post" }}
+    <script>
+      for (const quote of document.querySelectorAll('.x-post blockquote')) {
+        quote.dataset.width = quote.parentElement.clientWidth;
+      }
+    </script>
+    <script async src="https://platform.twitter.com/widgets.js" referrerpolicy="no-referrer"></script>
+  {{ end }}
+{{ end }}

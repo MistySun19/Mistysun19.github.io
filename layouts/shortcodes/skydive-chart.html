@@ -1,0 +1,6 @@
+<figure class="skydive-chart" id="{{ .Get "name" }}">
+  <button type="button" class="chart-trigger" aria-label="放大查看{{ .Get "caption" }}" aria-haspopup="dialog">
+    <span class="chart-panels">{{ partial (printf "skydive/%s.html" (.Get "name")) . }}</span>
+  </button>
+  <figcaption><p>{{ .Get "caption" }}</p></figcaption>
+</figure>

@@ -1,0 +1,19 @@
+<dialog id="chart-dialog" lang="zh-CN" aria-label="查看大图">
+  <form method="dialog"><button aria-label="关闭大图" autofocus>×</button></form>
+  <div class="chart-view"></div>
+</dialog>
+<script>
+  const chartDialog = document.getElementById('chart-dialog');
+  for (const trigger of document.querySelectorAll('.chart-trigger')) {
+    trigger.addEventListener('click', () => {
+      const enlarged = trigger.querySelector('.chart-panels').cloneNode(true);
+      const view = chartDialog.querySelector('.chart-view');
+      view.replaceChildren(enlarged);
+      chartDialog.showModal();
+      view.scrollTo(0, 0);
+    });
+  }
+  chartDialog.addEventListener('click', event => {
+    if (event.target === chartDialog) chartDialog.close();
+  });
+</script>

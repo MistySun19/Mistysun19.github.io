@@ -1,0 +1,144 @@
+/* The masthead, section rules, text column and mobile gutters come from custom.css. */
+#header a,
+footer a {
+  color: inherit;
+  font-weight: inherit;
+}
+
+.entry > h3 {
+  margin: 0;
+  font-size: inherit;
+}
+
+.post-date {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.post-content {
+  font-size: 16px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.post-content p {
+  margin: 0 0 1em;
+}
+
+.post-content h2 {
+  margin: 1.5em auto 1em;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.post-content h3 {
+  margin: 1.5em 0 0.75em;
+  font-size: 1em;
+}
+
+.post-content ul {
+  margin: -0.5em 0 1em;
+  padding-left: 1.5em;
+}
+
+.x-post {
+  margin: 1.5em auto;
+  max-width: 550px;
+}
+
+/* Keep the quoted results readable when the X widget is unavailable. */
+.x-post blockquote {
+  margin: 0;
+  padding: 0 1.25em;
+  border-left: 2px solid currentColor;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+figure {
+  margin: 1.5em 0;
+}
+
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+figure a {
+  cursor: zoom-in;
+}
+
+figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #444;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.chart-trigger {
+  display: block;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  background: white;
+  cursor: zoom-in;
+}
+
+.chart-panels {
+  display: flex;
+}
+
+.chart-panels svg {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  font-family: "Computer Modern Concrete", Georgia, "Songti SC", STSong, SimSun,
+    "Noto Serif CJK SC", "Noto Serif SC", serif;
+}
+
+#chart-dialog {
+  border: 0;
+  padding: 0;
+  width: min(96vw, 1120px);
+  max-width: 96vw;
+  max-height: 96dvh;
+}
+
+#chart-dialog::backdrop {
+  background: rgb(0 0 0 / 65%);
+}
+
+#chart-dialog form {
+  text-align: right;
+}
+
+#chart-dialog button {
+  background: none;
+  color: inherit;
+  border: 0;
+  font-family: inherit;
+  font-size: 24px;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+
+.chart-view {
+  max-height: calc(96dvh - 44px);
+  overflow: auto;
+}
+
+.chart-view svg:only-child {
+  min-width: 660px;
+}
+
+@media (max-width: 560px) {
+  .chart-panels {
+    flex-direction: column;
+  }
+}

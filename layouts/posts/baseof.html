@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="author" content="{{ site.Params.author }}" />
+  <meta name="description" content="{{ or .Description .Summary site.Params.description | plainify }}" />
+  {{ if .Draft }}<meta name="robots" content="noindex" />{{ end }}
+  <title>{{ .Title }} | {{ site.Title }}</title>
+  <link rel="canonical" href="{{ .Permalink }}" />
+  {{ with .OutputFormats.Get "rss" }}
+  <link rel="alternate" type="application/rss+xml" title="{{ site.Title }} · Blog" href="{{ .RelPermalink }}" />
+  {{ end }}
+  {{ partial "templates/opengraph.html" . }}
+  {{ partial "templates/twitter_cards.html" . }}
+  {{ partial "templates/schema_json.html" . }}
+  {{ partial "site-styles.html" . }}
+  <link rel="stylesheet" href="/blog.css" />
+</head>
+<body>
+  {{ partial "site-header.html" . }}
+  <main>
+    {{ block "main" . }}{{ end }}
+  </main>
+  <footer>
+    <a href="{{ site.Home.RelPermalink }}">Home</a>
+    {{ if .IsPage }} / <a href="{{ .CurrentSection.RelPermalink }}">{{ .CurrentSection.Title }}</a>{{ end }}
+    {{ with .CurrentSection.OutputFormats.Get "rss" }} / <a href="{{ .RelPermalink }}">RSS</a>{{ end }}
+  </footer>
+</body>
+</html>

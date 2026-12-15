@@ -1,0 +1,10 @@
+{{ define "main" }}
+  <h2>{{ .Title }}</h2>
+  {{ range .RegularPages.ByDate.Reverse }}
+    <article class="entry">
+      <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+      <time class="venue" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+      {{ with .Summary }}<div class="note">{{ . | plainify }}</div>{{ end }}
+    </article>
+  {{ end }}
+{{ end }}

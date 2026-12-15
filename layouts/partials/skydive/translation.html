@@ -1,0 +1,52 @@
+<svg viewBox="0 0 600 370" fill="#151c27" font-size="14" role="img">
+  <title>轮流说话和每 200 ms 交替处理一次输入输出的时间对比</title>
+  <path d="M21 23v8m4-13v18m4-22v26m4-20v14m4-17v20m4-14v8" stroke="#145bcc" stroke-width="2" stroke-linecap="round"/>
+  <text x="53" y="33" font-size="17" font-weight="bold">听到我说英文单词，就立刻说出它的中文意思。</text>
+  <text x="581" y="32" text-anchor="end" font-weight="bold" fill="#145bcc">CueSpeak</text>
+  {{/* Both timelines start at x=66. Each second spans 85 units, each 200 ms spans 17. */}}
+  {{ range $i, $name := slice "Turn-based" "Time-aligned Micro-turns" }}
+  <g transform="translate(0 {{ if $i }}211{{ else }}51{{ end }})">
+    <rect x="5" width="590" height="151" rx="8" fill="#f5f7f9"/>
+    <text x="20" y="25" font-weight="bold" font-size="17">{{ $name }}</text>
+    <text x="580" y="25" font-size="13" text-anchor="end" fill="{{ if $i }}#145bcc{{ else }}#47586c{{ end }}">{{ if $i }}用户还在说，AI 已经开始翻译{{ else }}等用户说完，AI 再一起翻译{{ end }}</text>
+    {{ if $i }}
+      {{ range seq 1 29 }}
+        <path d="M{{ add 66 (mul 17 .) }} 35v92" stroke="#e4e9ef" stroke-width=".7"/>
+      {{ end }}
+    {{ end }}
+    {{ range seq 0 6 }}
+    <g transform="translate({{ add 66 (mul 85 .) }},0)">
+      <path d="M0 35v92" stroke="#cdd6e0" stroke-width=".8"/>
+      <text y="142" text-anchor="middle" fill="#47586c" font-size="12">{{ . }} s</text>
+    </g>
+    {{ end }}
+    <path d="M66 56H576M66 107H576" stroke="#bdc8d6" stroke-width=".8"/>
+    <g text-anchor="middle">
+      <text x="37" y="61" font-weight="bold">用户</text>
+      <text x="37" y="112" font-weight="bold" fill="#145bcc">AI</text>
+      <rect x="66" y="41" width="340" height="30" rx="4" fill="#fff" stroke="#cdd6e0"/>
+      <path d="M151 41h51v30h-51z M236 41h68v30h-68z" fill="#deeaff" stroke="#adc7ec"/>
+      <text x="108.5" y="61">我觉得这个</text>
+      <text x="176.5" y="61" fill="#144f9f" font-weight="bold">model</text>
+      <text x="219" y="61">的</text>
+      <text x="270" y="61" fill="#144f9f" font-weight="bold">latency</text>
+      <text x="356" y="61">还是有点高。</text>
+      {{ if $i }}
+      <rect x="83" y="91" width="17" height="32" fill="#e5effc" stroke="#95b7e7"/>
+      <path d="M83 103v8m0-4h17m0-4v8" stroke="#145bcc"/>
+      <text x="107" y="111" font-size="12" text-anchor="start" fill="#144f9f">200 ms</text>
+      {{ end }}
+      {{ range $j, $word := slice "模型" "延迟" }}
+        {{ $start := cond (eq $i 0) (add 406 (mul 68 $j)) (add 202 (mul 102 $j)) }}
+        <g transform="translate({{ $start }},0)">
+          {{ if or $i (eq $j 0) }}
+          <path d="M0 71q0 8 6 8h30q6.5 0 6.5 6.5v2m-3.5-3 3.5 3.5 3.5-3.5" fill="none" stroke="#145bcc" stroke-width="1.4" stroke-linejoin="round"/>
+          {{ end }}
+          <rect x="17" y="92" width="51" height="30" fill="#145bcc" rx="4"/>
+          <text x="42.5" y="112" fill="white" font-weight="bold">{{ $word }}</text>
+        </g>
+      {{ end }}
+    </g>
+  </g>
+  {{ end }}
+</svg>
