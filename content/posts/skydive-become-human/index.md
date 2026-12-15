@@ -4,6 +4,7 @@ date: 2026-12-15
 draft: false
 isCJKLanguage: true
 locale: zh-CN
+translation: /posts/skydive-become-human-en
 summary: "我曾经幻想过一个场景，假设给 GPT Live 这种语音对话模型长上一副机器人的肉身，我们是不是可以创造一个仿真「人」？"
 cover:
   image: cover.webp

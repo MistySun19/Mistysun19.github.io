@@ -1,14 +1,21 @@
+{{- $en := eq .Page.Params.locale "en" -}}
 <svg viewBox="0 0 600 370" fill="#151c27" font-size="14" role="img">
-  <title>轮流说话和每 200 ms 交替处理一次输入输出的时间对比</title>
+  <title>{{ cond $en "Turn-based translation compared with alternating input and output every 200 ms" "轮流说话和每 200 ms 交替处理一次输入输出的时间对比" }}</title>
   <path d="M21 23v8m4-13v18m4-22v26m4-20v14m4-17v20m4-14v8" stroke="#145bcc" stroke-width="2" stroke-linecap="round"/>
-  <text x="53" y="33" font-size="17" font-weight="bold">听到我说英文单词，就立刻说出它的中文意思。</text>
+  <text x="53" y="33" font-size="17" font-weight="bold">{{ cond $en "Translate English words into Chinese as I speak." "听到我说英文单词，就立刻说出它的中文意思。" }}</text>
   <text x="581" y="32" text-anchor="end" font-weight="bold" fill="#145bcc">CueSpeak</text>
   {{/* Both timelines start at x=66. Each second spans 85 units, each 200 ms spans 17. */}}
   {{ range $i, $name := slice "Turn-based" "Time-aligned Micro-turns" }}
   <g transform="translate(0 {{ if $i }}211{{ else }}51{{ end }})">
     <rect x="5" width="590" height="151" rx="8" fill="#f5f7f9"/>
     <text x="20" y="25" font-weight="bold" font-size="17">{{ $name }}</text>
-    <text x="580" y="25" font-size="13" text-anchor="end" fill="{{ if $i }}#145bcc{{ else }}#47586c{{ end }}">{{ if $i }}用户还在说，AI 已经开始翻译{{ else }}等用户说完，AI 再一起翻译{{ end }}</text>
+    <text x="580" y="25" font-size="13" text-anchor="end" fill="{{ if $i }}#145bcc{{ else }}#47586c{{ end }}">
+      {{- if $i -}}
+        {{ cond $en "The AI translates as you speak" "用户还在说，AI 已经开始翻译" }}
+      {{- else -}}
+        {{ cond $en "The AI waits for you to finish before translating" "等用户说完，AI 再一起翻译" }}
+      {{- end -}}
+    </text>
     {{ if $i }}
       {{ range seq 1 29 }}
         <path d="M{{ add 66 (mul 17 .) }} 35v92" stroke="#e4e9ef" stroke-width=".7"/>
@@ -22,7 +29,7 @@
     {{ end }}
     <path d="M66 56H576M66 107H576" stroke="#bdc8d6" stroke-width=".8"/>
     <g text-anchor="middle">
-      <text x="37" y="61" font-weight="bold">用户</text>
+      <text x="37" y="61" font-weight="bold">{{ cond $en "User" "用户" }}</text>
       <text x="37" y="112" font-weight="bold" fill="#145bcc">AI</text>
       <rect x="66" y="41" width="340" height="30" rx="4" fill="#fff" stroke="#cdd6e0"/>
       <path d="M151 41h51v30h-51z M236 41h68v30h-68z" fill="#deeaff" stroke="#adc7ec"/>

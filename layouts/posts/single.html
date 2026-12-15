@@ -5,6 +5,11 @@
       <div class="post-date">
         <a href="{{ .CurrentSection.RelPermalink }}">{{ .CurrentSection.Title }}</a> /
         <time class="venue" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+        {{ with or .Params.translation .Params.original }}
+          {{ with site.GetPage . }}
+            / <a href="{{ .RelPermalink }}" lang="{{ .Params.locale }}" hreflang="{{ .Params.locale }}">{{ cond (eq .Params.locale "en") "English" "中文" }}</a>
+          {{ end }}
+        {{ end }}
       </div>
       {{ partial "cover.html" (dict "cxt" . "IsSingle" true "isHidden" .Params.cover.hiddenInSingle) }}
       <div class="post-content"{{ with .Params.locale }} lang="{{ . }}"{{ end }}>

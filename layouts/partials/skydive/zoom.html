@@ -1,5 +1,6 @@
-<dialog id="chart-dialog" lang="zh-CN" aria-label="查看大图">
-  <form method="dialog"><button aria-label="关闭大图" autofocus>×</button></form>
+{{- $en := eq .Params.locale "en" -}}
+<dialog id="chart-dialog" lang="{{ .Params.locale }}" aria-label="{{ cond $en "Enlarged figure" "查看大图" }}">
+  <form method="dialog"><button aria-label="{{ cond $en "Close figure" "关闭大图" }}" autofocus>×</button></form>
   <div class="chart-view"></div>
 </dialog>
 <script>

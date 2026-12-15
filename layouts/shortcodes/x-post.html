@@ -1,5 +1,5 @@
 <div class="x-post" id="x-{{ path.Base (.Get "url") }}">
-  <blockquote class="twitter-tweet" data-dnt="true" data-align="center" data-conversation="none">
+  <blockquote class="twitter-tweet" data-dnt="true" data-align="center" data-conversation="none"{{ if eq .Page.Params.locale "en" }} data-lang="en"{{ end }}>
     <div lang="en">{{ .Inner | markdownify }}</div>
     <a href="{{ .Get "url" }}" rel="noreferrer">{{ .Get "author" }} · {{ .Get "date" }} · X ↗</a>
   </blockquote>

@@ -1,31 +1,32 @@
+{{- $en := eq .Page.Params.locale "en" -}}
 <svg viewBox="0 0 400 552" role="img">
-  <title>分步操作电脑与实时操作电脑</title>
+  <title>{{ cond $en "Step-by-step and real-time computer use" "分步操作电脑与实时操作电脑" }}</title>
   <rect x="0" y="0" width="400" height="552" fill="white" rx="0" stroke="none"/>
   <rect x="7" y="7" width="386" height="141" fill="#f4f6f8" rx="14" stroke="none"/>
-  <text x="27" y="42" font-size="24" font-weight="bold" fill="#141c27" text-anchor="start">分步操作电脑</text>
-  <text x="27" y="68" font-size="17" font-weight="normal" fill="#526477" text-anchor="start">每做完一步，再看一张截图</text>
+  <text x="27" y="42" font-size="24" font-weight="bold" fill="#141c27" text-anchor="start">{{ cond $en "Step-by-step computer use" "分步操作电脑" }}</text>
+  <text x="27" y="68" font-size="17" font-weight="normal" fill="#526477" text-anchor="start">{{ cond $en "A new screenshot after each action" "每做完一步，再看一张截图" }}</text>
   <rect x="27" y="87" width="96" height="39" fill="#e5f0ff" rx="5" stroke="#afc7e6"/>
-  <text x="75" y="112" font-size="18" font-weight="normal" fill="#141c27" text-anchor="middle">截图</text>
+  <text x="75" y="112" font-size="{{ cond $en 16 18 }}" font-weight="normal" fill="#141c27" text-anchor="middle">{{ cond $en "Screenshot" "截图" }}</text>
   <g transform="translate(130 106)">
     <path d="M0 0h15m-5-5 5 5-5 5" stroke="#526477" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <rect x="152" y="87" width="96" height="39" fill="#69acfb" rx="5" stroke="#4a94ea"/>
-  <text x="200" y="112" font-size="18" font-weight="normal" fill="#141c27" text-anchor="middle">操作</text>
+  <text x="200" y="112" font-size="{{ cond $en 16 18 }}" font-weight="normal" fill="#141c27" text-anchor="middle">{{ cond $en "Action" "操作" }}</text>
   <g transform="translate(255 106)">
     <path d="M0 0h15m-5-5 5 5-5 5" stroke="#526477" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <rect x="277" y="87" width="96" height="39" fill="#e5f0ff" rx="5" stroke="#afc7e6"/>
-  <text x="325" y="112" font-size="18" font-weight="normal" fill="#141c27" text-anchor="middle">新截图</text>
+  <text x="325" y="112" font-size="{{ cond $en 16 18 }}" font-weight="normal" fill="#141c27" text-anchor="middle">{{ if $en }}<tspan x="325" dy="-8">New</tspan> <tspan x="325" dy="17">screenshot</tspan>{{ else }}新截图{{ end }}</text>
   <rect x="7" y="161" width="386" height="383" fill="#f4f6f8" rx="14" stroke="none"/>
-  <text x="27" y="198" font-size="26" font-weight="bold" fill="#141c27" text-anchor="start">实时操作电脑</text>
-  <text x="28" y="230" font-size="16" font-weight="bold" fill="#526477" text-anchor="start">输入</text>
-  <text x="339" y="230" font-size="15" font-weight="normal" fill="#526477" text-anchor="end">时间</text>
+  <text x="27" y="198" font-size="{{ cond $en 22 26 }}" font-weight="bold" fill="#141c27" text-anchor="start">{{ cond $en "Real-time computer use" "实时操作电脑" }}</text>
+  <text x="28" y="230" font-size="16" font-weight="bold" fill="#526477" text-anchor="start">{{ cond $en "Input" "输入" }}</text>
+  <text x="339" y="230" font-size="15" font-weight="normal" fill="#526477" text-anchor="end">{{ cond $en "Time" "时间" }}</text>
   <g transform="translate(351 225)">
     <path d="M0 0h15m-5-5 5 5-5 5" stroke="#526477" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <text x="28" y="417" font-size="16" font-weight="bold" fill="#526477" text-anchor="start">输出</text>
+  <text x="28" y="417" font-size="16" font-weight="bold" fill="#526477" text-anchor="start">{{ cond $en "Output" "输出" }}</text>
   <rect x="27" y="241" width="96" height="69" fill="#fff" rx="5" stroke="#ced6df"/>
-  <text x="75" y="281.5" font-size="18" font-weight="normal" fill="#141c27" text-anchor="middle">实时画面</text>
+  <text x="75" y="281.5" font-size="{{ cond $en 17 18 }}" font-weight="normal" fill="#141c27" text-anchor="middle">{{ cond $en "Live video" "实时画面" }}</text>
   <rect x="132" y="241" width="240" height="69" fill="#e5f0ff" rx="5" stroke="#afc7e6"/>
   <g transform="translate(140 246)">
     <rect x="0" y="0" width="50" height="55" fill="white" rx="3" stroke="#adc2dc"/>
@@ -79,7 +80,7 @@
     <path d="M30 27l2 12 3-4 5-1Z" stroke="#141c27" stroke-width="0.6" fill="#141c27" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <rect x="27" y="322" width="96" height="69" fill="#fff" rx="5" stroke="#ced6df"/>
-  <text x="75" y="362.5" font-size="18" font-weight="normal" fill="#141c27" text-anchor="middle">实时音频</text>
+  <text x="75" y="362.5" font-size="{{ cond $en 17 18 }}" font-weight="normal" fill="#141c27" text-anchor="middle">{{ cond $en "Live audio" "实时音频" }}</text>
   <rect x="132" y="322" width="240" height="69" fill="#e5f0ff" rx="5" stroke="#afc7e6"/>
   <path stroke="#141c27" stroke-width="1.65" fill="none" stroke-linecap="round"
     d="M140 346.5v20 M144 344.5v24 M148 347.5v18 M152 337.5v38 M156 334.5v44 M160 342.5v28
@@ -93,54 +94,54 @@
        M332 348.5v16 M336 350.5v12 M340 353.5v6 M344 355.5v2 M348 355.5v2 M352 355.5v2
        M356 355.5v2 M360 355.5v2 M364 355.5v2" />
   <rect x="27" y="429" width="96" height="96" fill="#fff" rx="5" stroke="#ced6df"/>
-  <text x="75" y="483" font-size="18" font-weight="normal" fill="#141c27" text-anchor="middle">电脑操作</text>
+  <text x="75" y="483" font-size="{{ cond $en 17 18 }}" font-weight="normal" fill="#141c27" text-anchor="middle">{{ if $en }}<tspan x="75" dy="-10">Computer</tspan> <tspan x="75" dy="20">actions</tspan>{{ else }}电脑操作{{ end }}</text>
   <path d="M132 477H372" stroke="#95a3b2" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   <rect x="132" y="429" width="74" height="96" fill="#69acfb" rx="5" stroke="#4a94ea"/>
   <g transform="translate(169 462)">
     <path d="M0-10V9M-7 2L0 9 7 2" stroke="#141c27" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <text x="169" y="505" font-size="18" font-weight="normal" fill="#141c27" text-anchor="middle">下翻</text>
+  <text x="169" y="505" font-size="18" font-weight="normal" fill="#141c27" text-anchor="middle">{{ if $en }}<tspan x="169" dy="-8">Scroll</tspan> <tspan x="169" dy="19">down</tspan>{{ else }}下翻{{ end }}</text>
   <rect x="215" y="429" width="74" height="96" fill="#69acfb" rx="5" stroke="#4a94ea"/>
   <g transform="translate(252 462)">
     <path d="M-4-7V7M4-7V7" stroke="#141c27" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <text x="252" y="505" font-size="18" font-weight="normal" fill="#141c27" text-anchor="middle">暂停</text>
+  <text x="252" y="505" font-size="18" font-weight="normal" fill="#141c27" text-anchor="middle">{{ cond $en "Pause" "暂停" }}</text>
   <rect x="298" y="429" width="74" height="96" fill="#69acfb" rx="5" stroke="#4a94ea"/>
   <g transform="translate(335 462)">
     <path d="M0 10V-9M-7-2L0-9 7-2" stroke="#141c27" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <text x="335" y="505" font-size="18" font-weight="normal" fill="#141c27" text-anchor="middle">上翻</text>
+  <text x="335" y="505" font-size="18" font-weight="normal" fill="#141c27" text-anchor="middle">{{ if $en }}<tspan x="335" dy="-8">Scroll</tspan> <tspan x="335" dy="19">up</tspan>{{ else }}上翻{{ end }}</text>
 </svg>
 
 <svg viewBox="0 0 400 552" role="img">
-  <title>分步控制机器人与实时控制机器人的设想</title>
+  <title>{{ cond $en "Step-by-step control of a food delivery robot and a proposal for real-time robot control" "分步控制机器人与实时控制机器人的设想" }}</title>
   <rect x="0" y="0" width="400" height="552" fill="white" rx="0" stroke="none"/>
   <rect x="7" y="7" width="386" height="141" fill="#f4f6f8" rx="14" stroke="none"/>
-  <text x="27" y="42" font-size="24" font-weight="bold" fill="#141c27" text-anchor="start">分步控制机器人</text>
-  <text x="27" y="68" font-size="17" font-weight="normal" fill="#526477" text-anchor="start">以送外卖的机器人按电梯为例</text>
+  <text x="27" y="42" font-size="24" font-weight="bold" fill="#141c27" text-anchor="start">{{ cond $en "Step-by-step robot control" "分步控制机器人" }}</text>
+  <text x="27" y="68" font-size="17" font-weight="normal" fill="#526477" text-anchor="start">{{ cond $en "A delivery robot presses the elevator button" "以送外卖的机器人按电梯为例" }}</text>
   <rect x="27" y="87" width="96" height="39" fill="#e5f0ff" rx="5" stroke="#afc7e6"/>
-  <text x="75" y="112" font-size="18" font-weight="normal" fill="#141c27" text-anchor="middle">拍照</text>
+  <text x="75" y="112" font-size="{{ cond $en 16 18 }}" font-weight="normal" fill="#141c27" text-anchor="middle">{{ cond $en "Take photo" "拍照" }}</text>
   <g transform="translate(130 106)">
     <path d="M0 0h15m-5-5 5 5-5 5" stroke="#526477" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <rect x="152" y="87" width="96" height="39" fill="#69acfb" rx="5" stroke="#4a94ea"/>
-  <text x="200" y="112" font-size="18" font-weight="normal" fill="#141c27" text-anchor="middle">移动手臂</text>
+  <text x="200" y="112" font-size="{{ cond $en 16 18 }}" font-weight="normal" fill="#141c27" text-anchor="middle">{{ cond $en "Move arm" "移动手臂" }}</text>
   <g transform="translate(255 106)">
     <path d="M0 0h15m-5-5 5 5-5 5" stroke="#526477" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <rect x="277" y="87" width="96" height="39" fill="#e5f0ff" rx="5" stroke="#afc7e6"/>
-  <text x="325" y="112" font-size="18" font-weight="normal" fill="#141c27" text-anchor="middle">拍照</text>
+  <text x="325" y="112" font-size="{{ cond $en 16 18 }}" font-weight="normal" fill="#141c27" text-anchor="middle">{{ cond $en "Take photo" "拍照" }}</text>
   <rect x="7" y="161" width="386" height="383" fill="#f4f6f8" rx="14" stroke="none"/>
-  <text x="27" y="198" font-size="26" font-weight="bold" fill="#141c27" text-anchor="start">实时控制机器人</text>
-  <text x="371" y="197" font-size="17" font-weight="bold" fill="#1763c4" text-anchor="end">设想</text>
-  <text x="28" y="230" font-size="16" font-weight="bold" fill="#526477" text-anchor="start">输入</text>
-  <text x="339" y="230" font-size="15" font-weight="normal" fill="#526477" text-anchor="end">时间</text>
+  <text x="27" y="198" font-size="{{ cond $en 22 26 }}" font-weight="bold" fill="#141c27" text-anchor="start">{{ cond $en "Real-time robot control" "实时控制机器人" }}</text>
+  <text x="371" y="197" font-size="{{ cond $en 15 17 }}" font-weight="bold" fill="#1763c4" text-anchor="end">{{ cond $en "Concept" "设想" }}</text>
+  <text x="28" y="230" font-size="16" font-weight="bold" fill="#526477" text-anchor="start">{{ cond $en "Input" "输入" }}</text>
+  <text x="339" y="230" font-size="15" font-weight="normal" fill="#526477" text-anchor="end">{{ cond $en "Time" "时间" }}</text>
   <g transform="translate(351 225)">
     <path d="M0 0h15m-5-5 5 5-5 5" stroke="#526477" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <text x="28" y="417" font-size="16" font-weight="bold" fill="#526477" text-anchor="start">输出</text>
+  <text x="28" y="417" font-size="16" font-weight="bold" fill="#526477" text-anchor="start">{{ cond $en "Output" "输出" }}</text>
   <rect x="27" y="241" width="96" height="42" fill="#fff" rx="5" stroke="#ced6df"/>
-  <text x="75" y="268" font-size="18" font-weight="normal" fill="#141c27" text-anchor="middle">实时画面</text>
+  <text x="75" y="268" font-size="{{ cond $en 17 18 }}" font-weight="normal" fill="#141c27" text-anchor="middle">{{ cond $en "Live video" "实时画面" }}</text>
   <rect x="132" y="241" width="240" height="42" fill="#e5f0ff" rx="5" stroke="#afc7e6"/>
   <g transform="translate(140 246)">
     <rect x="0" y="0" width="50" height="32" fill="white" rx="3" stroke="#adc2dc"/>
@@ -173,7 +174,7 @@
     <path d="M19 18l-4-2m2 1-1-3" stroke="#204677" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <rect x="27" y="295" width="96" height="42" fill="#fff" rx="5" stroke="#ced6df"/>
-  <text x="75" y="322" font-size="18" font-weight="normal" fill="#141c27" text-anchor="middle">实时音频</text>
+  <text x="75" y="322" font-size="{{ cond $en 17 18 }}" font-weight="normal" fill="#141c27" text-anchor="middle">{{ cond $en "Live audio" "实时音频" }}</text>
   <rect x="132" y="295" width="240" height="42" fill="#e5f0ff" rx="5" stroke="#afc7e6"/>
   <path stroke="#141c27" stroke-width="1.65" fill="none" stroke-linecap="round"
     d="M140 309v14 M144 307v18 M148 310v12 M152 302v28 M156 301v30 M160 306v20
@@ -187,24 +188,24 @@
        M332 310v12 M336 312v8 M340 314v4 M344 315v2 M348 315v2 M352 315v2
        M356 315v2 M360 315v2 M364 315v2" />
   <rect x="27" y="349" width="96" height="42" fill="#fff" rx="5" stroke="#ced6df"/>
-  <text x="75" y="376" font-size="18" font-weight="normal" fill="#141c27" text-anchor="middle">实时触觉</text>
+  <text x="75" y="376" font-size="{{ cond $en 16 18 }}" font-weight="normal" fill="#141c27" text-anchor="middle">{{ if $en }}<tspan x="75" dy="-9">Live touch</tspan> <tspan x="75" dy="18">data</tspan>{{ else }}实时触觉{{ end }}</text>
   <g transform="translate(132 349)">
     <rect x="0" y="0" width="240" height="42" fill="#e5f0ff" rx="5" stroke="#afc7e6"/>
     <path d="M2 16H100C140 16 140 21 147 22S153 9 158 9Q165 9 169 14T188 17Q202 17 206 30T238 35V40H2Z" stroke="none" stroke-width="0" fill="#b2d5ff" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M4 16H100C140 16 140 21 147 22S153 9 158 9Q165 9 169 14T188 17Q202 17 206 30T236 35" stroke="#1763c4" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <rect x="27" y="429" width="96" height="42" fill="#fff" rx="5" stroke="#ced6df"/>
-  <text x="75" y="456" font-size="18" font-weight="normal" fill="#141c27" text-anchor="middle">关节动作</text>
+  <text x="75" y="456" font-size="{{ cond $en 16 18 }}" font-weight="normal" fill="#141c27" text-anchor="middle">{{ if $en }}<tspan x="75" dy="-9">Joint</tspan> <tspan x="75" dy="18">motion</tspan>{{ else }}关节动作{{ end }}</text>
   <path d="M132 450h240" stroke="#95a3b2" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   <rect x="132" y="429" width="82" height="42" fill="#69acfb" rx="5" stroke="#4a94ea"/>
-  <text x="173" y="456" font-size="17" font-weight="normal" fill="#141c27" text-anchor="middle">推门</text>
+  <text x="173" y="456" font-size="{{ cond $en 16 17 }}" font-weight="normal" fill="#141c27" text-anchor="middle">{{ cond $en "Push door" "推门" }}</text>
   <rect x="222" y="429" width="80" height="42" fill="#69acfb" rx="5" stroke="#4a94ea"/>
-  <text x="262" y="456" font-size="17" font-weight="normal" fill="#141c27" text-anchor="middle">扶住</text>
+  <text x="262" y="456" font-size="{{ cond $en 16 17 }}" font-weight="normal" fill="#141c27" text-anchor="middle">{{ cond $en "Hold open" "扶住" }}</text>
   <rect x="310" y="429" width="62" height="42" fill="#69acfb" rx="5" stroke="#4a94ea"/>
-  <text x="341" y="456" font-size="17" font-weight="normal" fill="#141c27" text-anchor="middle">松手</text>
+  <text x="341" y="456" font-size="{{ cond $en 16 17 }}" font-weight="normal" fill="#141c27" text-anchor="middle">{{ cond $en "Let go" "松手" }}</text>
   <rect x="27" y="483" width="96" height="42" fill="#fff" rx="5" stroke="#ced6df"/>
-  <text x="75" y="510" font-size="18" font-weight="normal" fill="#141c27" text-anchor="middle">语音输出</text>
+  <text x="75" y="510" font-size="18" font-weight="normal" fill="#141c27" text-anchor="middle">{{ cond $en "Speech" "语音输出" }}</text>
   <path d="M132 504h240" stroke="#95a3b2" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   <rect x="190" y="483" width="166" height="42" fill="#69acfb" rx="5" stroke="#4a94ea"/>
-  <text x="273" y="510" font-size="16" font-weight="normal" fill="#141c27" text-anchor="middle">“没事儿，不急。”</text>
+  <text x="273" y="510" font-size="16" font-weight="normal" fill="#141c27" text-anchor="middle">{{ cond $en "“It’s OK. No rush.”" "“没事儿，不急。”" }}</text>
 </svg>

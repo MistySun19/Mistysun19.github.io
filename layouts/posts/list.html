@@ -1,10 +1,16 @@
 {{ define "main" }}
   <h2>{{ .Title }}</h2>
-  {{ range .RegularPages.ByDate.Reverse }}
+  {{ range $post := where .RegularPages.ByDate.Reverse "Params.original" "eq" nil }}
     <article class="entry">
       <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
       <time class="venue" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
-      {{ with .Summary }}<div class="note">{{ . | plainify }}</div>{{ end }}
+      {{ with .Params.translation }}
+        {{ with site.GetPage . }}
+          / <a href="{{ $post.RelPermalink }}" lang="zh-CN" hreflang="zh-CN">中文</a>
+          / <a href="{{ .RelPermalink }}" lang="en" hreflang="en">English</a>
+        {{ end }}
+      {{ end }}
+      {{ with .Summary }}<div class="note"{{ with $post.Params.locale }} lang="{{ . }}"{{ end }}>{{ . | plainify }}</div>{{ end }}
     </article>
   {{ end }}
 {{ end }}

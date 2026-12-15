@@ -1,14 +1,15 @@
+{{- $en := eq .Page.Params.locale "en" -}}
 <svg viewBox="0 0 600 328" fill="#151c27" font-size="14" role="img">
-  <title>前台的对话与后台的性能分析同时进行</title>
+  <title>{{ cond $en "The conversation continues while a background model investigates why a game is dropping frames" "前台的对话与后台的性能分析同时进行" }}</title>
   <path d="M21 23v8m4-13v18m4-22v26m4-20v14m4-17v20m4-14v8" stroke="#145bcc" stroke-width="2" stroke-linecap="round"/>
-  <text x="53" y="33" font-size="17" font-weight="bold">后台推理时，对话仍在继续</text>
-  <text x="525" y="31" fill="#47586c" font-size="13" text-anchor="end">时间</text>
+  <text x="53" y="33" font-size="17" font-weight="bold">{{ cond $en "Background reasoning while we talk" "后台推理时，对话仍在继续" }}</text>
+  <text x="525" y="31" fill="#47586c" font-size="13" text-anchor="end">{{ cond $en "Time" "时间" }}</text>
   <path d="M533 26h43l-5-5m5 5-5 5" stroke="#47586c" fill="none" stroke-width="1.4"/>
   <rect x="5" y="52" width="590" height="270" rx="8" fill="#f5f7f9"/>
   <path d="M106 66v239M118 93h460M118 172h460M118 276h460" stroke="#d3dce7"/>
   <g text-anchor="middle">
     <g font-weight="bold">
-      <text x="55" y="98">用户</text>
+      <text x="55" y="98">{{ cond $en "User" "用户" }}</text>
       <text x="55" y="169" fill="#145bcc">Interaction<tspan x="55" dy="16">Model</tspan></text>
       <text x="55" y="273">Background<tspan x="55" dy="16">Model</tspan></text>
     </g>
@@ -16,8 +17,12 @@
       <rect x="116" y="70" width="125" height="46" rx="6"/>
       <rect x="263" y="70" width="115" height="46" rx="6"/>
     </g>
+    {{ if $en }}
+    <text x="179" y="90">Why is my game<tspan x="179" dy="16">dropping frames?</tspan></text>
+    {{ else }}
     <text x="179" y="98">游戏怎么老掉帧？</text>
-    <text x="321" y="98">FPS 是什么？</text>
+    {{ end }}
+    <text x="321" y="98">{{ cond $en "What’s FPS?" "FPS 是什么？" }}</text>
     <g stroke="#145bcc" stroke-width="1.5" fill="none" stroke-linejoin="round">
       <path d="M179 116v28l-4-4m4 4 4-4M321 116v28l-4-4m4 4 4-4"/>
       <path d="M189 196v49l-4-4m4 4 4-4M483 249v-42l-4 4m4-4 4 4"/>
@@ -26,19 +31,24 @@
       <rect x="140" y="148" width="100" height="48" rx="6"/>
       <rect x="263" y="148" width="126" height="48" rx="6"/>
       <rect x="403" y="142" width="176" height="60" rx="6"/>
-      <text x="229" y="227" font-size="13">委派任务</text>
-      <text x="444" y="227" font-size="13">返回结果</text>
+      <text x="229" y="227" font-size="13">{{ cond $en "Assign task" "委派任务" }}</text>
+      <text x="444" y="227" font-size="13">{{ cond $en "Results" "返回结果" }}</text>
     </g>
     <g fill="white" font-weight="bold">
-      <text x="190" y="177">我查一下。</text>
+      <text x="190" y="177">{{ cond $en "I’ll check." "我查一下。" }}</text>
+      {{ if $en }}
+      <text x="326" y="169">Frames per<tspan x="326" dy="16">second.</tspan></text>
+      <text x="491" y="160">Found it. The game<tspan x="491" dy="17">reloads textures</tspan><tspan x="491" dy="17">every frame.</tspan></text>
+      {{ else }}
       <text x="326" y="177">每秒显示的帧数。</text>
       <text x="491" y="167">查到了，游戏每帧<tspan x="491" dy="20">都在重新加载贴图。</tspan></text>
+      {{ end }}
     </g>
     <rect x="140" y="249" width="394" height="54" rx="6" fill="#dfe9ff" stroke="#a4bfe8"/>
     <g fill="#144f9f" font-size="13">
-      <text x="201" y="281">分析性能日志</text>
-      <text x="337" y="281">比对各环节耗时</text>
-      <text x="473" y="281">定位掉帧原因</text>
+      <text x="201" y="281">{{ cond $en "Analyze logs" "分析性能日志" }}</text>
+      <text x="337" y="281">{{ cond $en "Compare timings" "比对各环节耗时" }}</text>
+      <text x="473" y="281">{{ cond $en "Find the cause" "定位掉帧原因" }}</text>
       <path d="M255 276h20l-5-5m5 5-5 5M399 276h20l-5-5m5 5-5 5" stroke="#145bcc" stroke-width="1.5" fill="none"/>
     </g>
   </g>
