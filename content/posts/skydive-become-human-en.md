@@ -1,7 +1,7 @@
 ---
 title: "Skydive: Become Human"
 date: 2026-12-15
-draft: true
+draft: false
 locale: en
 original: /posts/skydive-become-human
 summary: "I used to wonder what would happen if we gave a voice model like GPT Live a robot’s body. Could we build something that felt like a real person?"
